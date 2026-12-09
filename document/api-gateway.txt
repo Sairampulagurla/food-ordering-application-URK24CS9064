@@ -1,0 +1,52 @@
+1. What is an API Gateway?
+An API Gateway is a single entry point between the client application (frontend) and the backend microservices.
+
+In a Microservices Architecture, multiple services are running independently. Instead of allowing the frontend to communicate directly with every service, the API Gateway receives client requests and forwards them to the appropriate service.
+
+It acts as a central communication point for all microservices.
+2. API Gateway in Our Project
+In our Food Ordering and Delivery Management System, we use Node.js and Express.js to implement the API Gateway.
+
+The frontend sends requests to the API Gateway, and the gateway forwards them to the corresponding microservice.
+
+The gateway communicates with the following eight services:
+1. User Service – Handles user registration, login, and profiles.
+2. Restaurant Service – Manages restaurant information.
+3. Menu Service – Manages food items and menus.
+4. Cart Service – Handles shopping cart operations.
+5. Order Service – Handles order placement and management.
+6. Payment Service – Processes payment requests.
+7. Tracking Service – Provides order tracking information.
+8. Delivery Service – Manages delivery details and status.
+Request Flow:
+
+Customer → React Frontend → API Gateway → Appropriate Microservice → Database
+3. Responsibilities of an API Gateway
+1. Request Routing: Forwards requests to the correct microservice.
+2. Authentication: Helps verify user identity using authentication tokens.
+3. Load Balancing: Distributes requests across available service instances when configured.
+4. Security: Provides a central place to apply security rules.
+5. Rate Limiting: Controls the number of requests from a client within a specific time.
+6. Response Handling: Sends the response from the microservice back to the frontend.
+7. Logging: Records incoming requests and responses for monitoring and debugging.
+4. API Gateway Best Practices
+The following practices help make an API Gateway secure, reliable, and efficient.
+1. Use Authentication: Verify user identity using JWT or other secure authentication methods.
+2. Implement Rate Limiting: Prevent excessive requests and protect backend services.
+3. Use HTTPS: Encrypt communication between clients and the gateway.
+4. Validate Requests: Check incoming request data before forwarding it to services.
+5. Handle Errors Properly: Return meaningful error messages and suitable HTTP status codes.
+6. Avoid Business Logic: Keep the API Gateway focused on routing and common cross-cutting tasks rather than implementing application business logic.
+7. Use Logging: Maintain request logs to identify errors and monitor application activity.
+8. Set Timeouts: Configure time limits so the gateway does not wait indefinitely for a service response.
+9. Protect Sensitive Data: Never expose passwords, secret keys, or payment information in logs.
+10. Monitor Performance: Monitor response times, failures, and service availability.
+5. Advantages of API Gateway
+- Provides a single entry point for all microservices.
+- Simplifies communication between frontend and backend.
+- Improves security through centralized authentication and request validation.
+- Makes service routing easier.
+- Supports monitoring and logging.
+- Reduces direct communication between the frontend and individual services.
+6. Conclusion
+The API Gateway plays an important role in Microservices Architecture. In our Food Ordering and Delivery Management System, it acts as a central entry point and connects the React frontend with all eight backend microservices.
