@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<div class="panel"><h1>Checkout</h1><h2>Order Summary</h2>
+{% for item, quantity in items %}<p>{{ item.name }} × {{ quantity }} — ₹{{ '%.2f'|format(item.price * quantity) }}</p>{% endfor %}
+<h2>Total: ₹{{ '%.2f'|format(total) }}</h2>
+<form method="post">
+<label>Payment method</label><select name="payment_method">
+<option value="Demo Online Payment">Online Payment (Demo)</option>
+<option value="Cash on Delivery">Cash on Delivery</option>
+</select>
+<p class="hint">Online payment is simulated for academic demonstration. No real payment is processed.</p>
+<button>Place Order</button></form></div>{% endblock %}

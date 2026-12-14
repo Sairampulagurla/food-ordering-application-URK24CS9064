@@ -1,0 +1,49 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Ordering System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ url_for('restaurant_list') }}">Food Ordering System</a>
+  <nav>
+    <a href="{{ url_for('restaurant_list') }}">Restaurants</a>
+    <a href="{{ url_for('cart') }}">Cart</a>
+
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('order_list') }}">My Orders</a>
+
+      {% if session.get('role') == 'admin' %}
+        <a href="{{ url_for('delivery') }}">Delivery Admin</a>
+      {% endif %}
+
+      <span>Hello, {{ session.get('name') }}</span>
+      <a href="{{ url_for('logout') }}">Logout</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Login</a>
+      <a href="{{ url_for('register') }}">Register</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <p>{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer>Academic demo project · Flask monolithic architecture</footer>
+</body>
+</html>
