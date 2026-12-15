@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h1>Delivery Management</h1><p class="muted">Admin can assign a delivery person and update order progress.</p>
+{% if orders %}{% for o in orders %}
+<div class="panel delivery-card"><h2>Order #{{ o.id }} — {{ o.customer_name }}</h2>
+<p>{{ o.restaurant_name }} · ₹{{ '%.2f'|format(o.total) }} · {{ o.created_at }}</p>
+<form method="post" action="{{ url_for('update_delivery', order_id=o.id) }}">
+<label>Delivery person</label><input name="delivery_person" value="{{ o.delivery_person or '' }}" placeholder="Enter delivery person's name">
+<label>Order status</label><select name="order_status">
+{% for s in ['Placed','Preparing','Ready for pickup','Out for delivery','Delivered','Cancelled'] %}
+<option value="{{ s }}" {% if o.order_status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+</select>
+<label>Delivery status</label><select name="delivery_status">
+{% for s in ['Assigned','Picked up','On the way','Delivered'] %}
+<option value="{{ s }}" {% if o.delivery_status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+</select><button>Update Delivery</button></form>
+<p>Current: {{ o.order_status }} / {{ o.delivery_status }}</p></div>
+{% endfor %}{% else %}<p>No orders available.</p>{% endif %}{% endblock %}

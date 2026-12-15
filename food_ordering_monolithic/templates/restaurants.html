@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Restaurants</h1>
+<p class="muted">Choose a restaurant to view its food menu.</p>
+
+<div class="cards">
+{% for r in restaurants %}
+  <article class="card">
+    <div class="food-icon">🍽️</div>
+
+    <h2>{{ r.name }}</h2>
+    <p>{{ r.cuisine }}</p>
+    <p class="muted">{{ r.address }}</p>
+
+    <a class="button"
+       href="{{ url_for('menu', restaurant_id=r['_id']) }}">
+       View Menu
+    </a>
+
+  </article>
+{% endfor %}
+</div>
+
+{% endblock %}

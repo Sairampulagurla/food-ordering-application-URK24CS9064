@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<h1>{{ restaurant.name }}</h1>
+<p class="muted">{{ restaurant.cuisine }} · {{ restaurant.address }}</p>
+
+<div class="cards">
+{% for item in items %}
+  <article class="card">
+
+    <div class="food-icon">🥘</div>
+
+    <h2>{{ item.name }}</h2>
+    <p>{{ item.description }}</p>
+
+    <strong>₹{{ '%.2f'|format(item.price) }}</strong>
+
+    <form method="post" action="{{ url_for('add_to_cart', item_id=item['_id']) }}">
+
+      <label>Quantity</label>
+      <input type="number" name="quantity" value="1" min="1" max="20">
+
+      <button type="submit">Add to Cart</button>
+
+    </form>
+
+  </article>
+{% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Shopping Cart</h1>
+
+{% if items %}
+<table>
+<tr>
+  <th>Item</th>
+  <th>Restaurant</th>
+  <th>Price</th>
+  <th>Quantity</th>
+  <th>Subtotal</th>
+  <th>Action</th>
+</tr>
+
+{% for item in items %}
+<tr>
+  <td>{{ item.name }}</td>
+  <td>{{ item.restaurant_name }}</td>
+  <td>₹{{ '%.2f'|format(item.price) }}</td>
+
+  <td>
+    <form class="inline" method="post" action="{{ url_for('update_cart', item_id=item.id) }}">
+      <input class="qty" type="number" name="quantity" min="0" max="20" value="{{ item.quantity }}">
+      <button class="small">Update</button>
+    </form>
+  </td>
+
+  <td>₹{{ '%.2f'|format(item.subtotal) }}</td>
+
+  <td>
+    <form method="post" action="{{ url_for('remove_from_cart', item_id=item.id) }}">
+      <button class="danger small">Remove</button>
+    </form>
+  </td>
+</tr>
+{% endfor %}
+</table>
+
+<h2 class="total">Total: ₹{{ '%.2f'|format(total) }}</h2>
+
+<p class="muted">For this demo, checkout supports items from one restaurant per order.</p>
+
+<a class="button" href="{{ url_for('checkout') }}">Proceed to Checkout</a>
+
+{% else %}
+<p>Your cart is empty.</p>
+<a class="button" href="{{ url_for('restaurant_list') }}">Browse restaurants</a>
+{% endif %}
+
+{% endblock %}

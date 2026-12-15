@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<h1>My Orders</h1>
+
+{% if orders %}
+
+<div class="cards">
+
+{% for order in orders %}
+
+<article class="card">
+
+    <h2>Order #{{ order['_id'] }}</h2>
+
+    <p>
+        <strong>Restaurant:</strong>
+        {{ order.restaurant_name }}
+    </p>
+
+    <p>
+        <strong>Total:</strong>
+        ₹{{ '%.2f'|format(order.total) }}
+    </p>
+
+    <p>
+        <strong>Payment:</strong>
+        {{ order.payment_status }}
+    </p>
+
+    <p>
+        <strong>Order Status:</strong>
+        {{ order.order_status }}
+    </p>
+
+    <p>
+        <strong>Date:</strong>
+        {{ order.created_at }}
+    </p>
+
+    <a class="button"
+       href="{{ url_for('track_order', order_id=order['_id']) }}">
+       Track Order
+    </a>
+
+</article>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<p>You have not placed any orders yet.</p>
+
+<a class="button" href="{{ url_for('restaurant_list') }}">
+    Browse Restaurants
+</a>
+
+{% endif %}
+
+{% endblock %}
