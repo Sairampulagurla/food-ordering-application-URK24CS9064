@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Ordering System</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><h1>Food Ordering System</h1><div id="user-label">Not logged in</div></header>
+<nav>
+  <button onclick="showSection('auth')">Login / Register</button>
+  <button onclick="showSection('restaurants')">Restaurants</button>
+  <button onclick="showSection('cart')">My Cart</button>
+  <button onclick="showSection('orders')">My Orders</button>
+  <button onclick="showSection('tracking')">Track Order</button>
+</nav>
+<main>
+  <section id="auth" class="panel">
+    <h2>User Account</h2>
+    <div class="columns">
+      <form onsubmit="registerUser(event)">
+        <h3>Create account</h3>
+        <input id="reg-name" placeholder="Full name" required>
+        <input id="reg-email" type="email" placeholder="Email" required>
+        <input id="reg-phone" placeholder="Phone number">
+        <input id="reg-password" type="password" placeholder="Password (min 6 characters)" required>
+        <button>Create account</button>
+      </form>
+      <form onsubmit="loginUser(event)">
+        <h3>Login</h3>
+        <input id="login-email" type="email" placeholder="Email" required>
+        <input id="login-password" type="password" placeholder="Password" required>
+        <button>Login</button>
+      </form>
+    </div>
+    <button class="secondary" onclick="logout()">Logout</button>
+  </section>
+
+  <section id="restaurants" class="panel hidden">
+    <h2>Restaurants</h2><div id="restaurant-list" class="cards"></div>
+    <h3>Food Menu</h3><div id="menu-list" class="cards"></div>
+  </section>
+
+  <section id="cart" class="panel hidden">
+    <h2>Shopping Cart</h2><div id="cart-list"></div>
+    <button onclick="placeOrder()">Place Order</button>
+  </section>
+
+  <section id="orders" class="panel hidden">
+    <h2>My Orders</h2><div id="order-list"></div>
+  </section>
+
+  <section id="tracking" class="panel hidden">
+    <h2>Track Order</h2>
+    <input id="track-id" type="number" placeholder="Enter order ID">
+    <button onclick="trackOrder()">Track</button>
+    <div id="tracking-result"></div>
+  </section>
+  <p id="message" role="status"></p>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
